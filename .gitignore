@@ -223,3 +223,4 @@ __marimo__/
 raw_dataset/
 processed_dataset/
 datasets/
+labels/

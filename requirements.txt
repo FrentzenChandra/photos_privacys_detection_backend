@@ -1,4 +1,25 @@
-colorama==0.4.6
+# ==========================
+# Privacy Detection AI
+# Runtime Dependencies
+# ==========================
+
+# AI / Deep Learning
+ultralytics==8.4.112
+
+# Image Processing
+opencv-python==5.0.0.93
 pillow==12.3.0
+
+# API
+fastapi==0.117.1
+uvicorn==0.38.0
+python-multipart==0.0.20
+
+# Configuration
 PyYAML==6.0.3
+
+# Utilities
 tqdm==4.70.0
+
+# Optional Logging (recommended)
+colorama==0.4.6

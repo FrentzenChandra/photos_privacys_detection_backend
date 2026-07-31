@@ -1,0 +1,36 @@
+{
+  "version": "6.3.1",
+  "flags": {},
+  "shapes": [
+    {
+      "label": "ktp",
+      "points": [
+        [
+          72.97297297297297,
+          10.472972972972997
+        ],
+        [
+          1140.5405405405406,
+          2.3648648648648702
+        ],
+        [
+          1198.3451224662163,
+          675.0
+        ],
+        [
+          35.13513513513513,
+          675.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "shape_type": "polygon",
+      "flags": {},
+      "mask": null
+    }
+  ],
+  "imagePath": "..\\..\\processed_dataset\\ktp\\ktp_000014.jpg",
+  "imageData": null,
+  "imageHeight": 675,
+  "imageWidth": 1200
+}

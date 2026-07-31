@@ -1,340 +1,279 @@
 # Privacy Detection AI
 
-Privacy Detection AI is a computer vision system designed to identify sensitive information contained in digital images before they are shared, stored, or published.
+Privacy Detection AI is an object detection system designed to identify sensitive information in images before they are shared publicly.
 
-The project focuses on detecting privacy-sensitive objects such as identity documents, vehicle license plates, QR codes, barcodes, screens, and other visual elements that may expose personal or confidential information. Once detected, these objects can be classified, assigned a privacy risk score, and optionally blurred automatically.
+The project is built using **YOLOv8 (Ultralytics)** and focuses on detecting privacy-related objects such as identity documents, QR codes, license plates, work IDs, package labels, and other sensitive visual information.
 
-This project is built using Python and Ultralytics YOLO as the primary object detection framework and is intended to serve as a modular platform for privacy-aware image processing.
-
----
-
-# Features
-
-## Current
-
-* Dataset Builder
-* Image Validation
-* Dataset Scanner
-* Automatic Image Processing
-* Dataset Preparation Pipeline
-
-## Planned
-
-* YOLO Training Pipeline
-* Privacy Detection API
-* Automatic Privacy Blur
-* OCR Integration
-* Privacy Risk Scoring
-* Batch Image Processing
-* Web Dashboard
-* Dataset Quality Analyzer
+The long-term objective is to provide an API that automatically detects and anonymizes sensitive objects by applying blur or masking.
 
 ---
 
-# Detection Categories
+## Features
 
-The initial version of the project focuses on detecting objects that may contain personally identifiable information (PII).
-
-## Identity Documents
-
-* Indonesian Identity Card (KTP)
-* Driver License (SIM)
-* Passport
-* Family Card
-* Employee ID Card
-* Student ID Card
-* Credit Card
-* Debit Card
-
-## Location
-
-* Vehicle License Plate
-* House Number
-* Street Sign
-* Package Label
-
-## Technology
-
-* Monitor
-* Laptop
-* Smartphone
-* Tablet
-
-## Human
-
-* Face
-* Child
-* School Uniform
-
-## Codes
-
-* QR Code
-* Barcode
-* Data Matrix
+- Object detection using YOLOv8
+- Custom dataset training
+- REST API for image analysis
+- Automatic privacy object detection
+- Blur or mask detected sensitive objects
+- Dataset builder utilities
+- Annotation workflow using LabelMe
+- Export annotations to YOLO format
 
 ---
 
-# Project Architecture
+## Supported Privacy Objects (Roadmap)
 
-```
-                     +----------------------+
-                     |     Raw Dataset      |
-                     +----------+-----------+
-                                |
-                                v
-                    +-----------------------+
-                    |   Dataset Builder     |
-                    +----------+------------+
-                               |
-                               v
-                    +-----------------------+
-                    |     Annotation        |
-                    +----------+------------+
-                               |
-                               v
-                    +-----------------------+
-                    |     YOLO Training     |
-                    +----------+------------+
-                               |
-                               v
-                    +-----------------------+
-                    | Trained YOLO Model    |
-                    +----------+------------+
-                               |
-                               v
-                    +-----------------------+
-                    |   Privacy Detection   |
-                    +----------+------------+
-                               |
-                               v
-                    +-----------------------+
-                    | Automatic Blur Engine |
-                    +-----------------------+
-```
+### Identity Documents
 
----
+- Indonesian ID Card (KTP)
+- Driver License (SIM)
+- Passport
+- Student Card
+- Employee ID
+- Family Card (KK)
+- NPWP
 
-# Technology Stack
+### Identification
 
-| Category            | Technology          |
-| ------------------- | ------------------- |
-| Language            | Python              |
-| AI Model            | Ultralytics YOLOv8  |
-| Deep Learning       | PyTorch             |
-| Computer Vision     | OpenCV              |
-| Image Processing    | Pillow              |
-| Numerical Computing | NumPy               |
-| Configuration       | PyYAML              |
-| API *(Planned)*     | FastAPI             |
-| OCR *(Planned)*     | EasyOCR / PaddleOCR |
+- QR Code
+- Barcode
+
+### Vehicle Information
+
+- License Plate
+
+### Address Information
+
+- Package Labels
+- Shipping Labels
+
+### Future Classes
+
+- House Number
+- Street Sign
+- Computer Screen
+- Financial Documents
+- Company Confidential Documents
 
 ---
 
 # Project Structure
 
 ```
-privacy-ai/
-
+backend-lomba/
+│
 ├── app/
+│   ├── api/
+│   ├── core/
+│   ├── services/
+│   ├── models/
+│   └── utils/
 │
 ├── dataset_builder/
-│   ├── builder.py
-│   ├── scanner.py
-│   ├── validator.py
-│   ├── image_processor.py
-│   ├── splitter.py
-│   ├── yaml_writer.py
-│   └── utils.py
 │
 ├── raw_dataset/
 │
 ├── processed_dataset/
 │
-├── datasets/
+├── labels/
 │
 ├── training/
 │
-├── weights/
-│
 ├── tests/
 │
+├── weights/
+|
+|
 ├── requirements.txt
-│
-└── README.md
+├── requirements-dev.txt
+├── README.md
+└── .gitignore
 ```
 
 ---
 
 # Installation
 
-## Clone Repository
+Clone repository
 
 ```bash
-git clone <repository-url>
-cd privacy-ai
+git clone https://github.com/your-username/backend-lomba.git
+
+cd backend-lomba
 ```
 
-## Create Virtual Environment
+Create virtual environment
+
+```bash
+py -3.11 -m venv venv
+```
+
+Activate
 
 Windows
 
 ```bash
-python -m venv venv
 venv\Scripts\activate
 ```
 
 Linux / macOS
 
 ```bash
-python3 -m venv venv
 source venv/bin/activate
 ```
 
-## Install Dependencies
+Install development dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
+
+---
+
+# Requirements
+
+- Python 3.11.x
+- Git
+
+---
+
+# Runtime Dependencies
+
+- Ultralytics YOLOv8
+- OpenCV
+- Pillow
+- FastAPI
+- Uvicorn
+- PyYAML
+- tqdm
+
+---
+
+# Development Dependencies
+
+- LabelMe
+- labelme2yolo
+- Pytest
+- Black
+- isort
+- Flake8
+- MyPy
+- pre-commit
 
 ---
 
 # Dataset Preparation
 
-Place raw images inside the corresponding class folder.
+Raw images should be placed inside
+
+```
+raw_dataset/
+```
 
 Example
 
 ```
 raw_dataset/
 
-├── ktp/
-├── passport/
-├── sim/
-├── employee_card/
-└── license_plate/
+    ktp/
+
+        ktp1.jpg
+        ktp2.jpg
+        ktp3.png
 ```
 
-Run the Dataset Builder.
-
-```bash
-python dataset_builder/builder.py
-```
-
-The builder will:
-
-* Scan all dataset folders.
-* Validate supported image formats.
-* Process and normalize images.
-* Generate a clean dataset structure.
-* Prepare images for annotation.
-
----
-
-# Annotation
-
-Images should be annotated using a YOLO-compatible annotation tool such as:
-
-* LabelImg
-* CVAT
-* Label Studio
-
-Each image must have a corresponding annotation file.
-
-Example
+Processed images
 
 ```
-ktp_000001.jpg
-ktp_000001.txt
+processed_dataset/
+
+    ktp/
+```
+
+Annotations
+
+```
+labels/
+
+    ktp/
 ```
 
 ---
 
-# Training
+# Annotation Workflow
 
-The training pipeline will be located under the `training/` directory.
-
-Example command
-
-```bash
-python training/train.py
-```
-
----
-
-# API (Planned)
-
-Future versions will expose a REST API.
-
-Example
-
-```
-POST /api/privacy/check
-```
-
-Response
-
-```json
-{
-    "risk_score": 87,
-    "risk_level": "HIGH",
-    "detections": [
-        {
-            "label": "ktp",
-            "confidence": 0.99,
-            "blur": true
-        }
-    ]
-}
-```
+1. Collect images.
+2. Annotate using LabelMe.
+3. Export annotations to YOLO format.
+4. Generate `data.yaml`.
+5. Train YOLOv8.
+6. Evaluate the model.
+7. Deploy inference API.
 
 ---
 
-# Roadmap
+# Planned API
 
-## Version 0.1
+## Detect Privacy Objects
 
-* Dataset Builder
-* Image Validation
-* Image Processing
-* Dataset Scanner
+```
+POST /detect
+```
 
-## Version 0.2
+Returns detected privacy objects and their bounding boxes.
 
-* Dataset Splitter
-* Automatic YAML Generator
-* Dataset Statistics
-* Duplicate Detection
+---
 
-## Version 0.3
+## Blur Sensitive Information
 
-* YOLO Training Pipeline
-* Weight Management
-* Evaluation Metrics
+```
+POST /blur
+```
 
-## Version 0.4
+Returns a blurred version of the uploaded image.
 
-* Privacy Detection API
-* Automatic Blur
-* OCR Integration
+---
 
-## Version 1.0
+## Privacy Score
 
-* Production Ready Privacy Detection Engine
-* Web Dashboard
-* Batch Processing
-* Risk Scoring System
-* Multi-Document Detection
+```
+POST /privacy-score
+```
+
+Calculates the overall privacy risk score of an image.
+
+---
+
+# Technology Stack
+
+- Python 3.11
+- Ultralytics YOLOv8
+- OpenCV
+- FastAPI
+- PyTorch
+- LabelMe
+- labelme2yolo
+
+---
+
+# Development Roadmap
+
+- [x] Project initialization
+- [x] Dataset builder
+- [x] Image validator
+- [x] LabelMe annotation workflow
+- [ ] Dataset splitter
+- [ ] data.yaml generator
+- [ ] YOLOv8 training pipeline
+- [ ] Evaluation metrics
+- [ ] FastAPI backend
+- [ ] Privacy Detection API
+- [ ] Automatic blur engine
+- [ ] OCR integration
+- [ ] Docker deployment
 
 ---
 
 # License
 
-This project is currently under active development.
-
-The license will be determined before the first stable release.
-
----
-
-# Author
-
-Developed as an open computer vision project focusing on privacy protection, sensitive object detection, and automated privacy-preserving image processing.
+This project is released under the MIT License.

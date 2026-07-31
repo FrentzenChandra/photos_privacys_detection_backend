@@ -1,0 +1,27 @@
+-r requirements.txt
+
+# ==========================
+# Development Dependencies
+# ==========================
+
+# Annotation Tool
+labelme==5.5.0
+labelme2yolo==0.1.4
+
+# Testing
+pytest==8.4.2
+
+# Code Formatter
+black==25.1.0
+
+# Import Sorter
+isort==6.0.1
+
+# Linter
+flake8==7.3.0
+
+# Type Checker
+mypy==1.18.2
+
+# Pre Commit Hooks
+pre-commit==4.3.0
